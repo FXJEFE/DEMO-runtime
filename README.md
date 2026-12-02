@@ -43,3 +43,20 @@ MetaTrader 5 itself is a Windows program. On a Mac or Linux host the script only
 - MT5 setup: https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe
 
 There is no official macOS installer for Python 3.8.11 (the last macOS pkg is 3.8.10). Miniconda supplies 3.8.11 on Mac and Linux.
+
+## Node 205 (Vantage Live 14)
+
+Elevated PowerShell on that Windows node:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\usb\install_dev_stack.ps1
+```
+
+The individual winget lines are in `usb/INSTALL_DEV_TOOLS.md`. MT5 on this node is the Vantage Markets terminal.
+
+## Skills
+
+- `skills/skill-creator/SKILL.md`
+- `skills/fxjefe-session-lock/SKILL.md`
+- `skills/fxjefe-signal-contract/SKILL.md`
+- `skills/vboxmanage/SKILL.md`
