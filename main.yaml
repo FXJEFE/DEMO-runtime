@@ -1,0 +1,71 @@
+{{- $arch := .arch }}
+{{- $branch := .branch }}
+{{- $format := .format }}
+{{- $imagename := .imagename }}
+{{- $imagesize := .imagesize }}
+{{- $keep := .keep }}
+{{- $mirror := .mirror }}
+{{- $rootfs := .rootfs }}
+{{- $swap := .swap }}
+{{- $uefi := .uefi }}
+{{- $variant := .variant }}
+{{- $zip := .zip }}
+
+{{- $desktop := .desktop }}
+{{- $hostname := .hostname }}
+{{- $keyboard := .keyboard }}
+{{- $locale := .locale }}
+{{- $packages := .packages }}
+{{- $password := .password }}
+{{- $timezone := .timezone }}
+{{- $toolset := .toolset }}
+{{- $username := .username }}
+
+architecture: {{ $arch }}
+
+actions:
+{{ if and $rootfs (ne $variant "rootfs") }}
+  - description: "Unpack {{ $rootfs }}.tar.gz"
+    action: unpack
+    file: {{ $rootfs }}.tar.gz
+{{ else }}
+  - action: recipe
+    recipe: rootfs.yaml
+    variables:
+      arch: {{ $arch }}
+      branch: {{ $branch }}
+      mirror: {{ $mirror }}
+      desktop: {{ $desktop }}
+      hostname: {{ $hostname }}
+      keyboard: {{ $keyboard }}
+      locale: {{ $locale }}
+      password: {{ $password }}
+      packages: {{ $packages }}
+      timezone: {{ $timezone }}
+      toolset: {{ $toolset }}
+      username: {{ $username }}
+{{ end }}
+
+{{ if ne $variant "rootfs" }}
+  - action: recipe
+    recipe: image.yaml
+    variables:
+      arch: {{ $arch }}
+      format: {{ $format }}
+      imagename: {{ $imagename }}
+      imagesize: {{ $imagesize }}
+      keep: {{ $keep }}
+      swap: {{ $swap }}
+      uefi: {{ $uefi }}
+      variant: {{ $variant }}
+      zip: {{ $zip }}
+{{ else }}
+  - description: "Pack {{ $rootfs }}.tar.gz"
+    action: pack
+    file: {{ $rootfs }}.tar.gz
+
+  - description: "List build artifacts"
+    action: run
+    postprocess: true
+    command: echo {{ $rootfs }}.tar.gz > $ARTIFACTDIR/.artifacts
+{{ end }}
