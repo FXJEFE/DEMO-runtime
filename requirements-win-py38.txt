@@ -1,0 +1,5 @@
+# Windows-only additions for the Python 3.8.11 venv.
+# Install after requirements.txt. MetaTrader5 has no macOS/Linux wheel.
+-r requirements.txt
+MetaTrader5==5.0.6231
+https://github.com/cgohlke/talib-build/releases/download/v0.4.28/TA_Lib-0.4.28-cp38-cp38-win_amd64.whl

@@ -1,0 +1,10 @@
+.env
+*.sqlite
+*.db
+usb/downloads/
+usb/runtime/
+__pycache__/
+*.pyc
+.venv/
+fxjefe38/
+miniconda/
