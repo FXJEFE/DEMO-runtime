@@ -1,0 +1,11 @@
+{
+    "_note":  "Config for ai_server_golden_og2.py only. Class maps are the user\u0027s decision of 2026-12-08: column 0=sell, 1=hold, 2=buy. min_confidence_threshold copied from config.json (not edited).",
+    "AVG9_CLASS_MAP":  "sell,hold,buy",
+    "XGB6_CLASS_MAP":  "sell,hold,buy",
+    "golden_weights":  {
+                           "xgb_6":  0.35,
+                           "avg_9feat":  0.4,
+                           "rf_28":  0.25
+                       },
+    "min_confidence_threshold":  0.77
+}
